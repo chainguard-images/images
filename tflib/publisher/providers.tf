@@ -2,7 +2,7 @@ terraform {
   required_providers {
     cosign     = { source = "chainguard-dev/cosign", version = "0.4.5" }
     apko       = { source = "chainguard-dev/apko", version = "1.2.32" }
-    oci        = { source = "chainguard-dev/oci", version = "0.2.5" }
+    oci        = { source = "chainguard-dev/oci", version = "0.2.9" }
     chainguard = { source = "chainguard-dev/chainguard", version = "0.6.0" }
   }
 }

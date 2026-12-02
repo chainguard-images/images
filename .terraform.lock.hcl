@@ -49,17 +49,17 @@ provider "registry.terraform.io/chainguard-dev/cosign" {
 }
 
 provider "registry.terraform.io/chainguard-dev/oci" {
-  version     = "0.2.5"
-  constraints = "0.2.5"
+  version     = "0.2.9"
+  constraints = "0.2.9"
   hashes = [
-    "h1:ClxbS6kfF2sYJB6CDDLo684bSnkqYqAxfR1DivHHmRY=",
-    "h1:RK2Nk1aQlrjl6t40bDW1RWLwp1E559YGx87wa2odRu8=",
-    "h1:rPG4RFBfHod5Tax76uDsl5ABzs8ccgRFWo9yrPhbzCY=",
-    "zh:2d1116faffc9d9447588ff801c215793f3a2774a15b73f4f7e9967fdcfa8a9c9",
-    "zh:816eddf8e3c5f10e1ab4732ec5dd1a4c5625526669b14ecb7d70c67676b539ed",
+    "h1:7/IpQpxFIpErVE+IpM/MhJ1nBxlulNU3zjcvW50Ljxo=",
+    "h1:Ayt4LONwnTwGSh+DFvqPQRsQ/pSiwrWNPOdz8ZT8NCs=",
+    "h1:Lg43iaKX/sOeVWyLWdlXE/Y3IPgL/7MjEJDrzuSEhKE=",
+    "zh:029ac404db47e10ffcf1a17f7d775fd05ecc89e2612d1acf1d0d581b69181719",
+    "zh:391425c16e607c55174b3c84b677f54e42c3f1bca09bc23bca610c469a311c70",
+    "zh:3fb40cb8f234e5cbffb43f801624a711cd114d6165f4dcd3b22172efc35f2bce",
+    "zh:594059cb47185bb6a69146b5153fa92ebfa953e84a7b434a27cb819a15b2c8cd",
     "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
-    "zh:98373e03ccf2a88a8b4e79178a4b27ed8e7cd6f73c8ef604e515d51e093d9cd7",
-    "zh:ef70247ffcf96f30ab10c14b688b39fa549e60e6864988d81ff2782946f8bb96",
   ]
 }
 
