@@ -157,7 +157,10 @@ jobs:
 
           terraform init -upgrade
           terraform plan -out lock-release.tfplan
-          terraform apply -auto-approve --parallelism="$(nproc)" -json lock-release.tfplan | tee /tmp/mega-module.tf.json | jq -r '.["@message"]'
+          parallelism="$(nproc)"
+          # lean's four large images get the job killed when checked all at once
+          if [ "${TF_VAR_image_name}" = "lean" ]; then parallelism=2; fi
+          terraform apply -auto-approve --parallelism="${parallelism}" -json lock-release.tfplan | tee /tmp/mega-module.tf.json | jq -r '.["@message"]'
 
       - name: Collect TF diagnostics
         if: ${{ always() }}
