@@ -84,9 +84,11 @@ locals {
   // Optional per-image overrides.
   // If images/<name>/lock-release.config.json exists,
   // its fields override the defaults below.
-  overrides_path = "${path.module}/images/${var.image_name}/lock-release.config.json"
-  overrides      = fileexists(local.overrides_path) ? jsondecode(file(local.overrides_path)) : {}
-  check_sbom     = try(local.overrides.check_sbom, var.check-sbom)
+  // The file can set "check_sbom" (bool) and "reproduce_timeout" (seconds).
+  overrides_path    = "${path.module}/images/${var.image_name}/lock-release.config.json"
+  overrides         = jsondecode(fileexists(local.overrides_path) ? file(local.overrides_path) : "{}")
+  check_sbom        = try(local.overrides.check_sbom, var.check-sbom)
+  reproduce_timeout = try(local.overrides.reproduce_timeout, 600)
 }
 
 module "build" {
@@ -105,6 +107,7 @@ module "build" {
   build-dev         = false
   update-repo       = contains(local.metadata_writer_keys, each.key)
   check-sbom        = local.check_sbom
+  reproduce_timeout = local.reproduce_timeout
 }
 
 // Only builds if devConfigs are populated in the lock file.
@@ -120,6 +123,7 @@ module "build-dev" {
   build-dev         = false
   update-repo       = false
   check-sbom        = local.check_sbom
+  reproduce_timeout = local.reproduce_timeout
 }
 
 // Single tagger merges both base and dev tags including all variants.
