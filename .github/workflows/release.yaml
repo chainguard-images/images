@@ -66,7 +66,9 @@ jobs:
       matrix: "${{steps.shard.outputs.matrix}}"
 
   build:
-    runs-on: ubuntu-latest
+    # Temporary: Lean runs on the 16-core runner to test if runner size causes
+    # its release failures. T14 replaces this. All other images use ubuntu-latest.
+    runs-on: ${{ matrix.shard.image == 'lean' && 'ubuntu-latest-16-cores' || 'ubuntu-latest' }}
     needs: shard
 
     strategy:
