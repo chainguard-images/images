@@ -11,3 +11,6 @@ keywords:
 public: true
 tier: BASE
 aliases: []
+# The mathlib variants need more memory than the standard runner.
+labels:
+  runs-on: ubuntu-latest-16-cores
