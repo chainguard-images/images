@@ -15,3 +15,6 @@ tier: AI
 public: true
 aliases:
   - pytorch/pytorch:latest
+# The pytorch build needs more disk and memory than the standard runner.
+labels:
+  runs-on: ubuntu-latest-16-cores
