@@ -101,6 +101,15 @@ ENV PATH="/app/venv/bin:$PATH"
 ENTRYPOINT ["python", "app.py"]
 ```
 
+> [!NOTE]
+> This example assumes BuildKit, the default builder in Docker Engine 23.0 and later. Docker's legacy builder, which some CI systems still use, creates the `WORKDIR` directory with `root` as its owner. The image's `nonroot` user then can't write the virtual environment there, and the build fails with `Permission denied`. If you build with the legacy builder, add these lines before the first `WORKDIR` line to create the directory and give it to `nonroot`:
+>
+> ```Dockerfile
+> USER root
+> RUN mkdir -p /app && chown nonroot:nonroot /app
+> USER nonroot
+> ```
+
 For a more complete example, see [Getting Started with the Python Chainguard Image](https://edu.chainguard.dev/chainguard/chainguard-images/getting-started/python/) on Chainguard Academy.
 
 ## Resources
