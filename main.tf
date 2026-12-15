@@ -3,7 +3,7 @@ terraform {
   required_providers {
     apko       = { source = "chainguard-dev/apko", version = "1.2.32" }
     oci        = { source = "chainguard-dev/oci", version = "0.4.0" }
-    cosign     = { source = "chainguard-dev/cosign", version = "0.4.5" }
+    cosign     = { source = "chainguard-dev/cosign", version = "0.5.23" }
     chainguard = { source = "chainguard-dev/chainguard", version = "0.6.0" }
   }
 
@@ -57,7 +57,15 @@ provider "apko" {
   }
 }
 
-provider "cosign" { default_attestation_entry_type = "dsse" }
+// Sign and attest with both legacy .sig/.att tags and cosign v3 bundle
+// referrers. The apko publisher module sets no signature_format, so this
+// default covers every image in the public catalog. use_rekor_v2 is
+// provider-level only and applies to the bundle half of "both".
+provider "cosign" {
+  default_attestation_entry_type = "dsse"
+  default_signature_format       = "both"
+  use_rekor_v2                   = true
+}
 
 locals {
   lock  = jsondecode(file("${path.module}/images/${var.image_name}/locked_config.json"))
