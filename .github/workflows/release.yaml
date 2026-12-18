@@ -154,7 +154,7 @@ jobs:
       - name: Collect TF diagnostics
         if: ${{ always() }}
         id: tf-diag
-        uses: chainguard-dev/actions/terraform-diag@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
+        uses: chainguard-dev/actions/terraform-diag@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
         with:
           json-file: /tmp/mega-module.tf.json
 

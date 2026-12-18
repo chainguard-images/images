@@ -48,7 +48,7 @@ jobs:
           echo "files=${yamls[*]}" >> "${GITHUB_OUTPUT}"
 
       - name: Action lint
-        uses: chainguard-actions/reviewdog-action-actionlint@198af3463c066f6f4c532172c9e79a6b8359859d # v1.84.1
+        uses: chainguard-actions/reviewdog-action-actionlint@ec50081647629e8b9369247b628c947dbcd2fbb3 # v1.84.1
         env:
           SHELLCHECK_OPTS: "--exclude=SC2129"
         with:
