@@ -6,7 +6,7 @@ set -o errexit -o nounset -o errtrace -o pipefail
 # Update this with the latest APKO once it is rebuilt.
 # Note: APKO_IMAGE is only a variable so that it can be overridden when
 # the tf-apko version is being overridden using developer overrides.
-: "${APKO_IMAGE:=ghcr.io/wolfi-dev/apko:latest@sha256:dd5092bf136c9d56159effe5e059b26a60b028a95e584f3893f06da4d0363302}"
+: "${APKO_IMAGE:=ghcr.io/wolfi-dev/apko:latest@sha256:f0d0b2b69bf2578029c351e46c967a763fce53ab8fe9e7da10f4fab83ac1fc23}"
 : "${IMAGE_NAME:?IMAGE_NAME must be set to the published image ref to compare against}"
 : "${APKO_CONFIG_JSON:?APKO_CONFIG_JSON must be set to the locked apko config (JSON)}"
 # apko logs every installed package at info. Set APKO_LOG_LEVEL=info to see
